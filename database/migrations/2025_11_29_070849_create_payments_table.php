@@ -13,7 +13,8 @@ return new class extends Migration
     {
         Schema::create('payments', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('user_id')->constrained()->onDelete('cascade');
+           $table->foreignId('user_id')->constrained()->onDelete('cascade');
+           $table->foreignId('course_id')->constrained()->onDelete('cascade');
             $table->decimal('amount');
             $table->enum('method',['card','wallet']);
             $table->enum('status',['pending','paid','failed']);
